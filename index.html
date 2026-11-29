@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IEM Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>IEM Player</h1>
+
+<section class="card">
+<div class="art" id="art" style="background-color:#4B5D5A">&#9835;</div>
+<div id="title">No song playing</div>
+<div id="sub">Add songs to start</div>
+<input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" disabled>
+<div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="ctl">
+<button id="shuf" aria-label="Shuffle" aria-pressed="false"></button>
+<button id="prev" aria-label="Previous song" disabled></button>
+<button id="play" class="big" aria-label="Play" disabled></button>
+<button id="next" aria-label="Next song" disabled></button>
+<button id="rep" aria-label="Repeat off" aria-pressed="false"></button>
+</div>
+</section>
+
+<section class="card">
+<div class="hd"><h2 id="pl">Playlist</h2>
+<label class="btn primary" tabindex="-1">Add songs<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus,.wma" multiple hidden></label></div>
+<ul id="list"></ul>
+<p class="note" id="busy"></p>
+<p class="empty" id="empty">Add songs from your phone to build your playlist.</p>
+</section>
+
+<details class="card" id="eqd">
+<summary>Equalizer</summary>
+<canvas id="curve" role="img" aria-label="Equalizer response curve"></canvas>
+<select id="chips" aria-label="EQ preset"></select>
+<div class="tone" id="tone"></div>
+<div class="bands" id="bands"></div>
+<div class="pre"><label for="pre">Volume trim</label><input id="pre" type="range" min="-12" max="6" step="0.5" value="0"><output id="preo">0 dB</output></div>
+<p class="note" id="head">Headroom: 0 dB</p>
+<p class="note">Castor presets are gentle tweaks for a Harman-tuned Castor Pro. Its tuning switches also change its sound, so start with a preset and adjust by ear. The Bass, Vocals and Treble sliders add on top of any preset.</p>
+<div style="margin-top:10px"><button id="reset">Reset to flat</button></div>
+</details>
+<p class="note">Songs stay on your device and are never uploaded. FLAC or WAV gives the best quality.</p>
+</main>
+<script src="app.js"></script></body></html>
